@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>뽁스프렌즈 수박게임</title>
 <meta name="claude:search" content="뽁스프렌즈 캐릭터를 떨어뜨려 합치는 수박게임(Suika) 스타일 퍼즐 게임. 같은 단계를 붙이면 다음 단계가 되고 점수가 오른다. 네온빛 AI 세계 분위기의 세로형 화면.">
 <style>
@@ -42,6 +42,9 @@ button { background: linear-gradient(135deg, #7df0ff, #c9a2ff); color: #16123a; 
   box-shadow: 0 0 18px #5ee7ff88, 0 0 50px #a879ff55, inset 0 0 30px #5ee7ff22; }
 #over { background: #100d2ee8; text-shadow: 0 0 12px #ff6fd8; }
 #guide { background: #ffffff0f; border: 1px solid #7de9ff33; border-radius: 99px; padding: 3px 8px; }
+/* 아이폰 연타·더블탭 확대 방지 */
+html, body { touch-action: manipulation; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+button { touch-action: manipulation; }
 </style>
 </head>
 <body>
@@ -464,6 +467,10 @@ $('again').onclick = e => { e.target.blur(); reset(); };
 
 reset();
 requestAnimationFrame(loop);
+
+// iOS Safari 더블탭·제스처 확대 방지
+document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });
+document.addEventListener('dblclick', e => e.preventDefault(), { passive: false });
 </script>
 </body>
 </html>
